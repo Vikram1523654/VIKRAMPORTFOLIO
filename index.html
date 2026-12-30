@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vikram R — Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --border: #334155;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 6rem 0 4.5rem;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      margin-bottom: 0.8rem;
+      line-height: 1.15;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 2rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Section Headings */
+    h2 {
+      font-size: 1.85rem;
+      margin-bottom: 1.8rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: '';
+      display: block;
+      width: 50%;
+      height: 3px;
+      background: var(--accent);
+      margin-top: 0.4rem;
+      border-radius: 2px;
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .card .meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+      font-weight: 500;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Skills Tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+
+    .tag {
+      background: rgba(148, 163, 184, 0.12);
+      color: #e2e8f0;
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      border: 1px solid var(--border);
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        gap: 0.9rem;
+        font-size: 0.85rem;
+      }
+      section {
+        padding: 3rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Vikram R</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero container">
+    <div class="badge">MCA Student · BCA Graduate · Scout / Rover</div>
+    <h1>Hi, I'm <span style="color: var(--accent);">Vikram R</span></h1>
+    <p>
+      Aspiring Data Analytics & Software professional based in Salem / Attur, Tamil Nadu.
+      Passionate about building clean web applications, analyzing data, and leading community initiatives through Scouting & Rovering.
+    </p>
+    <div class="btn-group">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+  </header>
+
+  <section id="about" class="container">
+    <h2>About Me</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Education</h3>
+        <div class="meta">Computer Applications</div>
+        <p>
+          <strong>MCA</strong> (Pursuing) — Building strong foundations in software development, databases, and data analytics.<br /><br />
+          <strong>BCA</strong> (Graduate) — Completed at AVS College of Arts and Science, Salem.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Career Goal</h3>
+        <div class="meta">GCC & Data Analytics</div>
+        <p>
+          Targeting entry-level roles in Global Capability Centers (GCCs), Data Analytics, and Software/Web Development where I can apply analytical thinking, structured problem-solving, and continuous learning.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="container">
+    <h2>Technical & Soft Skills</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Programming & Web</h3>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Core Java</span>
+          <span class="tag">PHP</span>
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Django</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Data & Databases</h3>
+        <div class="tags">
+          <span class="tag">SQL / MySQL</span>
+          <span class="tag">NoSQL</span>
+          <span class="tag">Pandas & NumPy</span>
+          <span class="tag">Matplotlib & Seaborn</span>
+          <span class="tag">Big Data Basics (HDFS / Hive)</span>
+          <span class="tag">Excel</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Tools & Strengths</h3>
+        <div class="tags">
+          <span class="tag">Git & GitHub</span>
+          <span class="tag">Linux Basics</span>
+          <span class="tag">Team Leadership</span>
+          <span class="tag">Event Management</span>
+          <span class="tag">English & Tamil</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="container">
+    <h2>Projects & Certifications</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Bank & Library Management System (BLMS)</h3>
+        <div class="meta">PHP · MySQL · HTML/CSS</div>
+        <p>
+          Developed a web-based management system to handle records, database queries, and streamlined administrative workflows using PHP and MySQL.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Hotel Management System</h3>
+        <div class="meta">Academic Project Report</div>
+        <p>
+          Designed and documented a structured hotel management project covering booking flows, customer management, and operational requirements.
+        </p>
+      </div>
+      <div class="card">
+        <h3>AI for Earth Observation</h3>
+        <div class="meta">NPTEL · SWAYAM Certification</div>
+        <p>
+          Completed an online certification course focused on applying artificial intelligence concepts to earth observation and spatial data.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Core Java Internship</h3>
+        <div class="meta">Training & Practical Report</div>
+        <p>
+          Completed hands-on internship training focused on Core Java and object-oriented programming concepts.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="leadership" class="container">
+    <h2>Scouting, Rovering & Activities</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>AVSCAS Rover Crew</h3>
+        <div class="meta">Scout / Rover Leader</div>
+        <p>
+          Actively organized and documented campus awareness drives including Tree Plantation Awareness, Water Conservation, and Drug Awareness programs.
+        </p>
+      </div>
+      <div class="card">
+        <h3>JOTA-JOTI & Surf Smart 2.0</h3>
+        <div class="meta">Global Youth Programs</div>
+        <p>
+          Participated in Jamboree-on-the-Air and Jamboree-on-the-Internet (JOTA-JOTI) and facilitated digital wellbeing sessions under Surf Smart 2.0.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="container">
+    <h2>Contact</h2>
+    <div class="contact-box">
+      <p>
+        Salem / Attur, Tamil Nadu, India<br />
+        Open to entry-level opportunities in GCCs, Data Analytics, and Web Development.
+      </p>
+      <div class="btn-group">
+        <a href="https://github.com/Vikram1523654" target="_blank" class="btn btn-primary">GitHub Profile</a>
+        <a href="mailto:your-vikrambca2022@gmail.com" class="btn btn-outline">Send Email</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; <span id="year"></span> Vikram R. Built with plain HTML, CSS & JavaScript.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
